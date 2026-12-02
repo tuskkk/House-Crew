@@ -6,15 +6,51 @@ import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
 import "@fullcalendar/react/themes/classic/palette.css";
 import styles from "./Calendar.module.css";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
 
 interface CalendarProps {
   events: CalendarEvent[];
 }
 
+const MOBILE_BREAKPOINT = 768;
+
 const Calendar = ({ events }: CalendarProps) => {
-  const headerToolbar = {
-    start: "today prev, next title",
-    end: "Month,Week,Day",
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobile(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+  const headerToolbar = isMobile
+    ? {
+        start: "prev next",
+        center: "title yearDropdown",
+        end: "Month,Week,Day",
+      }
+    : {
+        start: "prev next title yearDropdown",
+        end: "Month,Week,Day",
+      };
+  // todo: add function to change year
+  const yearDropdown = {
+    text: "",
+    hint: "Change year",
+    iconContent: () => <ChevronDown size={16} />,
+    click: () => {
+      console.log("Open year selector");
+    },
   };
   return (
     <div className={styles.calendarWrapper}>
@@ -25,6 +61,7 @@ const Calendar = ({ events }: CalendarProps) => {
         headerToolbar={headerToolbar}
         events={events}
         height="auto"
+        buttons={{ yearDropdown }}
       />
     </div>
   );
