@@ -43,6 +43,10 @@ const EditTaskForm = ({
           categoriesList.find(
             (category: Category) => category.id === data.category,
           )?.name ?? "",
+        color:
+          categoriesList.find(
+            (category: Category) => category.id === data.category,
+          )?.color ?? "",
       },
       name: data.name,
       details: {

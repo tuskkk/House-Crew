@@ -24,9 +24,10 @@ export default function TasksPage() {
 
   const categories = useMemo(
     () =>
-      categoriesList.map(({ id, name }) => ({
+      categoriesList.map(({ id, name, color }) => ({
         id,
         name,
+        color,
       })),
     [categoriesList],
   );
