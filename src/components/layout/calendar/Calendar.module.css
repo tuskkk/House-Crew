@@ -28,3 +28,51 @@
   border: 1px solid #ffcf99 !important;
   border-radius: 5px !important;
 }
+
+.clickableEvent {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.middleEvent {
+  cursor: pointer;
+  padding: 4px 6px;
+  min-height: 32px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.largeEvent {
+  cursor: pointer;
+  padding: 6px 8px;
+  min-height: 48px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.largeEvent .eventTitle {
+  font-size: 18px;
+}
+
+.middleEvent,
+.largeEvent :global(.fc-event-title-container) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.eventTitle {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

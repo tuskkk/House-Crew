@@ -74,9 +74,23 @@ const Calendar = ({ events }: CalendarProps) => {
         firstDay={1}
         headerToolbar={headerToolbar}
         events={events}
-        height="auto"
         buttons={{ yearDropdown }}
         buttonClass={buttonClass}
+        eventClass={styles.clickableEvent}
+        rowEventTitleClass={styles.eventTitle}
+        views={{
+          dayGridMonth: {
+            contentHeight: "auto",
+          },
+          dayGridWeek: {
+            contentHeight: 400,
+            rowEventClass: styles.middleEvent,
+          },
+          dayGridDay: {
+            contentHeight: "auto",
+            rowEventClass: styles.largeEvent,
+          },
+        }}
       />
     </div>
   );
