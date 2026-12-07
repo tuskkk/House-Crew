@@ -8,6 +8,7 @@ import "@fullcalendar/react/themes/classic/palette.css";
 import styles from "./Calendar.module.css";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
+import type { ButtonInfo } from "@fullcalendar/react";
 
 interface CalendarProps {
   events: CalendarEvent[];
@@ -33,16 +34,19 @@ const Calendar = ({ events }: CalendarProps) => {
       mediaQuery.removeEventListener("change", handleChange);
     };
   }, []);
+
+  const calendarViewMode = ["dayGridMonth", "dayGridWeek", "dayGridDay"];
   const headerToolbar = isMobile
     ? {
         start: "prev next",
         center: "title yearDropdown",
-        end: "Month,Week,Day",
+        end: calendarViewMode.join(","),
       }
     : {
         start: "prev next title yearDropdown",
-        end: "Month,Week,Day",
+        end: calendarViewMode.join(","),
       };
+
   // todo: add function to change year
   const yearDropdown = {
     text: "",
@@ -52,16 +56,27 @@ const Calendar = ({ events }: CalendarProps) => {
       console.log("Open year selector");
     },
   };
+  // enable detecting the selected calendar mode button and applying a different style to it
+  const buttonClass = (info: ButtonInfo) => {
+    if (info.isSelected) {
+      return styles.activeButton;
+    }
+    if (calendarViewMode.includes(info.name)) {
+      return styles.viewButtonGroup;
+    }
+    return "";
+  };
   return (
     <div className={styles.calendarWrapper}>
       <FullCalendar
         plugins={[classicThemePlugin, dayGridPlugin]}
-        initialView="dayGridMonth"
+        initialView={calendarViewMode[0]}
         firstDay={1}
         headerToolbar={headerToolbar}
         events={events}
         height="auto"
         buttons={{ yearDropdown }}
+        buttonClass={buttonClass}
       />
     </div>
   );
