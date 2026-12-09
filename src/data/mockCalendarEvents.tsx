@@ -15,6 +15,12 @@ export const mockCalendarEvents: CalendarEvent[] = mockTasks.flatMap(
         start: dueDate,
         color: task.category.color,
         contrastColor: getContrastColor(task.category.color),
+        extendedProps: {
+          task: {
+            ...task,
+            color: task.category.color,
+          },
+        },
       },
     ];
   },
