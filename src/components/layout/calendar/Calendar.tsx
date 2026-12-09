@@ -1,6 +1,7 @@
 import type { CalendarEvent } from "../../../types/calendar.ts";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
+import interactionPlugin from "@fullcalendar/react/interaction";
 import classicThemePlugin from "@fullcalendar/react/themes/classic";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
@@ -9,6 +10,8 @@ import styles from "./Calendar.module.css";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ButtonInfo } from "@fullcalendar/react";
+import { Tooltip } from "../../ui/Tooltip/Tooltip.tsx";
+import { useCalendarTooltip } from "./hooks/useCalendarTooltip.tsx";
 
 interface CalendarProps {
   events: CalendarEvent[];
@@ -66,15 +69,27 @@ const Calendar = ({ events }: CalendarProps) => {
     }
     return "";
   };
+  const { tooltip, handleEventDidMount, handleEventWillUnmount } =
+    useCalendarTooltip();
+
   return (
     <div className={styles.calendarWrapper}>
       <FullCalendar
-        plugins={[classicThemePlugin, dayGridPlugin]}
+        plugins={[classicThemePlugin, dayGridPlugin, interactionPlugin]}
         initialView={calendarViewMode[0]}
         firstDay={1}
         headerToolbar={headerToolbar}
         events={events}
         buttons={{ yearDropdown }}
+        eventContent={(eventInfo) => {
+          return (
+            <div className="h-full w-full cursor-pointer truncate">
+              {eventInfo.event.title}
+            </div>
+          );
+        }}
+        eventDidMount={handleEventDidMount}
+        eventWillUnmount={handleEventWillUnmount}
         buttonClass={buttonClass}
         eventClass={styles.clickableEvent}
         rowEventTitleClass={styles.eventTitle}
@@ -91,6 +106,11 @@ const Calendar = ({ events }: CalendarProps) => {
             rowEventClass: styles.largeEvent,
           },
         }}
+      />
+      <Tooltip
+        target={tooltip?.target ?? null}
+        content={tooltip?.content ?? null}
+        color={tooltip?.color ?? "var(--color-accent)"}
       />
     </div>
   );
