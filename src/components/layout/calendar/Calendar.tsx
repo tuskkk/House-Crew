@@ -1,4 +1,3 @@
-import type { CalendarEvent } from "../../../types/calendar.ts";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import interactionPlugin from "@fullcalendar/react/interaction";
@@ -8,21 +7,27 @@ import "@fullcalendar/react/themes/classic/theme.css";
 import "@fullcalendar/react/themes/classic/palette.css";
 import styles from "./Calendar.module.css";
 import { ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import type { ButtonInfo } from "@fullcalendar/react";
 import { Tooltip } from "../../ui/Tooltip/Tooltip.tsx";
 import { useCalendarTooltip } from "./hooks/useCalendarTooltip.tsx";
-
-interface CalendarProps {
-  events: CalendarEvent[];
-}
+import { useCalendar } from "../../../store/calendarStore.tsx";
+import { useTasks } from "../../../store/tasksStore";
+import Modal from "../../../components/ui/Modal";
+import EditTaskForm from "../tasks/forms/EditTaskForm.tsx";
+import type { CalendarEvent } from "../../../types/calendar";
 
 const MOBILE_BREAKPOINT = 768;
 
-const Calendar = ({ events }: CalendarProps) => {
+const Calendar = () => {
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches,
   );
+  const [editableEvent, setEditableEvent] = useState<CalendarEvent | null>(
+    null,
+  );
+  const events = useCalendar((state) => state.eventsList);
+  const categoriesList = useTasks((state) => state.categoriesList);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
@@ -69,6 +74,17 @@ const Calendar = ({ events }: CalendarProps) => {
     }
     return "";
   };
+
+  const categories = useMemo(
+    () =>
+      categoriesList.map(({ id, name, color }) => ({
+        id,
+        name,
+        color,
+      })),
+    [categoriesList],
+  );
+
   const { tooltip, handleEventDidMount, handleEventWillUnmount } =
     useCalendarTooltip();
 
@@ -93,6 +109,18 @@ const Calendar = ({ events }: CalendarProps) => {
         buttonClass={buttonClass}
         eventClass={styles.clickableEvent}
         rowEventTitleClass={styles.eventTitle}
+        eventClick={(eventClickInfo) => {
+          const event = eventClickInfo.event;
+
+          setEditableEvent({
+            id: event.id,
+            title: event.title,
+            start: event.startStr,
+            color: event.color,
+            contrastColor: event.contrastColor,
+            extendedProps: { task: event.extendedProps.task },
+          });
+        }}
         views={{
           dayGridMonth: {
             contentHeight: "auto",
@@ -112,6 +140,16 @@ const Calendar = ({ events }: CalendarProps) => {
         content={tooltip?.content ?? null}
         color={tooltip?.color ?? "var(--color-accent)"}
       />
+      {editableEvent && (
+        <Modal title="Edit Task" onClose={() => setEditableEvent(null)}>
+          <EditTaskForm
+            categoriesList={categories}
+            closeForm={() => setEditableEvent(null)}
+            task={editableEvent}
+            type="eventTask"
+          />
+        </Modal>
+      )}
     </div>
   );
 };

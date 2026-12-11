@@ -3,14 +3,14 @@ import { X } from "lucide-react";
 
 type ModalProps = {
   title: string;
-  onClose: () => void;
+  onClose?: () => void;
   children: ReactNode;
 };
 
 const Modal = ({ title, onClose, children }: ModalProps) => {
   const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
-      onClose();
+      onClose?.();
     }
   };
 
