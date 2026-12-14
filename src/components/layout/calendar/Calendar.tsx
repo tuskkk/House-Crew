@@ -9,6 +9,7 @@ import styles from "./Calendar.module.css";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
 import type { ButtonInfo } from "@fullcalendar/react";
+import type { DateClickInfo } from "@fullcalendar/react";
 import { Tooltip } from "../../ui/Tooltip/Tooltip.tsx";
 import { useCalendarTooltip } from "./hooks/useCalendarTooltip.tsx";
 import { useCalendar } from "../../../store/calendarStore.tsx";
@@ -75,6 +76,12 @@ const Calendar = () => {
     return "";
   };
 
+  const handleDateClick = (info: DateClickInfo) => {
+    const calendarApi = info.view.calendar;
+
+    calendarApi.changeView("dayGridDay", info.date);
+  };
+
   const categories = useMemo(
     () =>
       categoriesList.map(({ id, name, color }) => ({
@@ -109,6 +116,7 @@ const Calendar = () => {
         buttonClass={buttonClass}
         eventClass={styles.clickableEvent}
         rowEventTitleClass={styles.eventTitle}
+        dayCellClass={styles.clickableDay}
         eventClick={(eventClickInfo) => {
           const event = eventClickInfo.event;
 
@@ -121,6 +129,7 @@ const Calendar = () => {
             extendedProps: { task: event.extendedProps.task },
           });
         }}
+        dateClick={handleDateClick}
         views={{
           dayGridMonth: {
             contentHeight: "auto",

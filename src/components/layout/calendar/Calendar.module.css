@@ -29,6 +29,10 @@
   border-radius: 5px !important;
 }
 
+.clickableDay {
+  cursor: pointer !important;
+}
+
 .clickableEvent {
   cursor: pointer;
   border-radius: 4px;
