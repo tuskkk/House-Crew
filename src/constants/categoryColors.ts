@@ -1,37 +1,37 @@
 export const categoryColors = [
-  // Column 1
-  "#92140C",
-  "#111D4A",
-  "#245C3A",
-  "#A66A00",
+  // Column 1 – Berry
+  "#71364F",
+  "#984B6A",
+  "#BD6F8D",
+  "#D99AB0",
 
-  // Column 2
-  "#B83225",
-  "#293A70",
-  "#4F772D",
-  "#C27A00",
+  // Column 2 – Blue
+  "#294D78",
+  "#3D6B9B",
+  "#648BB5",
+  "#91ADCA",
 
-  // Column 3
-  "#D45B4C",
-  "#40558A",
-  "#6F8F55",
-  "#D99738",
+  // Column 3 – Teal
+  "#28665F",
+  "#36877C",
+  "#60A397",
+  "#91BFB4",
 
-  // Column 4
-  "#E58A7E",
-  "#627AA8",
-  "#91AD7B",
-  "#E8B76B",
+  // Column 4 – Amber
+  "#87572D",
+  "#AC713A",
+  "#CD965A",
+  "#DFB583",
 
-  // Column 5
-  "#A8325B",
-  "#8FA6C9",
-  "#B5C99D",
-  "#B58B6A",
+  // Column 5 – Purple
+  "#624477",
+  "#805B9A",
+  "#A184B7",
+  "#BEA8CC",
 
-  // Column 6
-  "#F2B7A8",
-  "#A8B4DF",
-  "#2E806F",
-  "#8A8783",
+  // Column 6 – Olive
+  "#626B37",
+  "#7D8946",
+  "#9CA66A",
+  "#BBC293",
 ] as const;
