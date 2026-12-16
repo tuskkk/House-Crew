@@ -1,6 +1,10 @@
 import { z } from "zod";
 import type { Category } from "../../../../types/category";
-import { cycleOptions, priorityOptions } from "../../../../types/task";
+import {
+  cycleOptions,
+  priorityOptions,
+  statusOptions,
+} from "../../../../types/task";
 
 export const taskSchema = (categoriesList: Category[]) => {
   const mapCategoryIds = (categoriesList: Category[]) =>
@@ -28,6 +32,7 @@ export const taskSchema = (categoriesList: Category[]) => {
       .union([z.enum(priorityOptions), z.literal(""), z.null()])
       .transform((value) => (value === "" ? null : value)),
     assigneeId: z.string().transform((value) => (value === "" ? null : value)),
+    status: z.enum(statusOptions),
   });
 };
 

@@ -35,6 +35,7 @@ const AddTaskForm = ({ closeForm, categoriesList }: AddTaskFormProps) => {
         dueDate: data.dueDate || null,
         priority: data.priority || null,
         assigneeId: data.assigneeId || undefined,
+        status: data.status,
         statisticsDetails: {
           count: {
             general: 0,

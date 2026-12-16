@@ -8,12 +8,18 @@ import type {
   Task,
   Cycle,
   Priority,
+  Status,
   TaskPersonDetails,
 } from "../../../../types/task";
 import type { TaskFormData, TaskFormInput } from "./taskSchema";
 import { taskSchema } from "./taskSchema";
-import { cycleOptions, priorityOptions } from "../../../../types/task";
+import {
+  cycleOptions,
+  priorityOptions,
+  statusOptions,
+} from "../../../../types/task";
 import { mockUsers } from "../../../../data/mockUsers";
+import { statusLabels } from "../../../../constants/status";
 
 type TaskFormProps = {
   categoriesList: Category[];
@@ -37,6 +43,11 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
       mapSelectOptions(priorityOption, priorityOption),
     ),
   ];
+  const statusSelectOptions = [
+    ...statusOptions.map((statusOption: Status) =>
+      mapSelectOptions(statusLabels[statusOption], statusOption),
+    ),
+  ];
   const usersSelectOptions = [
     { label: "None", value: "" },
     ...mockUsers.map((user: TaskPersonDetails) =>
@@ -58,6 +69,7 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
         dueDate: task.details.dueDate ?? "",
         priority: task.details.priority ?? "low",
         assigneeId: task.details.assigneeId ?? "",
+        status: task.details.status ?? "pending",
       },
     }),
   });
@@ -113,15 +125,27 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
           </p>
         </div>
       </div>
-      <div className="h-21">
-        <Select
-          label="Assignee"
-          options={usersSelectOptions}
-          {...register("assigneeId")}
-        />
-        <p className="h-4 text-xs text-overdue pt-1.5">
-          {errors.assigneeId && errors.assigneeId.message}
-        </p>
+      <div className="h-21 flex items-center justify-between gap-4">
+        <div className="flex-1">
+          <Select
+            label="Status"
+            options={statusSelectOptions}
+            {...register("status")}
+          />
+          <p className="h-4 text-xs text-overdue pt-1.5">
+            {errors.status && errors.status.message}
+          </p>
+        </div>
+        <div className="flex-1">
+          <Select
+            label="Assignee"
+            options={usersSelectOptions}
+            {...register("assigneeId")}
+          />
+          <p className="h-4 text-xs text-overdue pt-1.5">
+            {errors.assigneeId && errors.assigneeId.message}
+          </p>
+        </div>
       </div>
       <div className="flex items-start justify-between pt-2">
         <span className="text-text-primary text-sm">* - required</span>

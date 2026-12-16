@@ -68,6 +68,7 @@ const EditTaskForm = ({
         dueDate: data.dueDate || null,
         priority: data.priority || null,
         assigneeId: data.assigneeId || undefined,
+        status: data.status,
       },
     });
     // temporary solution before API is implemented, to update the task in 2 stores: tasksStore and calendarStore
@@ -101,6 +102,7 @@ const EditTaskForm = ({
               dueDate: data.dueDate || null,
               priority: data.priority || null,
               assigneeId: data.assigneeId || undefined,
+              status: data.status,
             },
           },
         },
