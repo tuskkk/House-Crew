@@ -1,4 +1,4 @@
-import type { Task } from "../types/task";
+import type { Task, Status } from "../types/task";
 import type { TaskCategoryData, TaskCategoryInput } from "../types/category";
 import { categoryColors } from "../constants/categoryColors";
 
@@ -975,11 +975,26 @@ const getMockDueDate = (
 
   return date.toISOString().split("T")[0];
 };
+
+const getMockStatus = (taskId: string, dueDate: string | null): Status => {
+  const taskNumber = Number(taskId.replace("task-", ""));
+
+  // Every 7th task is completed
+  if (taskNumber % 7 === 0) return "success";
+
+  // Tasks with past due dates are overdue
+  const today = new Date().toISOString().split("T")[0];
+
+  if (dueDate && dueDate < today) return "overdue";
+
+  return "pending";
+};
 /* The way mockTasks is generated here causes task edition to be lost when the app is reloaded, because the mockTasks are regenerated from scratch each time.
    This won't be a problem after adding a backend, where tasks will be stored in a database, but it is a problem in development. */
 export const mockTasks: Task[] = categoriesWithColors.flatMap(
   (category, categoryIndex) =>
     category.tasks.map((task, taskIndex): Task => {
+      const dueDate = getMockDueDate(taskIndex, categoryIndex);
       return {
         id: task.id,
         category: {
@@ -993,9 +1008,10 @@ export const mockTasks: Task[] = categoriesWithColors.flatMap(
             taskIndex % 5 === 0
               ? frequencyOptions[categoryIndex % frequencyOptions.length]
               : undefined,
-          dueDate: getMockDueDate(taskIndex, categoryIndex),
+          dueDate: dueDate,
           priority: priorityOptions[taskIndex % priorityOptions.length],
           assigneeId: undefined,
+          status: getMockStatus(task.id, dueDate),
           statisticsDetails: {
             count: {
               general: 0,

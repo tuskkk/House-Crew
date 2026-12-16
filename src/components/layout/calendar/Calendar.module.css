@@ -1,7 +1,7 @@
 .calendarWrapper {
   --fc-classic-primary: #92140c;
   --fc-classic-primary-foreground: #1e1e24;
-  --fc-classic-foreground: #5c5d6b;
+  --fc-classic-foreground: #d6d2cd;
   --fc-classic-border: #d6d2cd;
   --fc-classic-today: #ffcf99;
   --fc-classic-background: #ffffff;
@@ -36,6 +36,45 @@
 .clickableEvent {
   cursor: pointer;
   border-radius: 4px;
+  padding-left: 12px;
+  margin-bottom: 4px;
+}
+
+.eventSuccess,
+.eventOverdue {
+  position: relative;
+}
+
+/* Success */
+.eventSuccess::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background-color: #36b878;
+  border-radius: 3px 0 0 3px;
+  pointer-events: none;
+}
+
+/* Overdue */
+.eventOverdue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background-color: #e34b50;
+  border-radius: 3px 0 0 3px;
+  pointer-events: none;
+}
+
+/* Space for the status indicator */
+.eventSuccess :global(.fc-event-main),
+.eventOverdue :global(.fc-event-main) {
+  padding-left: 6px;
 }
 
 .middleEvent {
