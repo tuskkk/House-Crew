@@ -8,7 +8,7 @@ import "@fullcalendar/react/themes/classic/palette.css";
 import styles from "./Calendar.module.css";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
-import type { ButtonInfo } from "@fullcalendar/react";
+import type { ButtonInfo, EventDisplayInfo } from "@fullcalendar/react";
 import type { DateClickInfo } from "@fullcalendar/react";
 import { Tooltip } from "../../ui/Tooltip/Tooltip.tsx";
 import { useCalendarTooltip } from "./hooks/useCalendarTooltip.tsx";
@@ -76,6 +76,19 @@ const Calendar = () => {
     return "";
   };
 
+  const getEventClass = (arg: EventDisplayInfo): string => {
+    const status = arg.event.extendedProps.task.details.status;
+
+    const statusClass =
+      status === "success"
+        ? styles.eventSuccess
+        : status === "overdue"
+          ? styles.eventOverdue
+          : "";
+
+    return `${styles.clickableEvent} ${statusClass}`.trim();
+  };
+
   const handleDateClick = (info: DateClickInfo) => {
     const calendarApi = info.view.calendar;
 
@@ -114,7 +127,7 @@ const Calendar = () => {
         eventDidMount={handleEventDidMount}
         eventWillUnmount={handleEventWillUnmount}
         buttonClass={buttonClass}
-        eventClass={styles.clickableEvent}
+        eventClass={getEventClass}
         rowEventTitleClass={styles.eventTitle}
         dayCellClass={styles.clickableDay}
         eventClick={(eventClickInfo) => {

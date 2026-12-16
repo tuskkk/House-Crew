@@ -16,9 +16,11 @@ export const cycleOptions = [
   "yearly",
 ] as const;
 export const priorityOptions = ["low", "medium", "high"] as const;
+export const statusOptions = ["pending", "overdue", "success"] as const;
 
 type Cycle = (typeof cycleOptions)[number];
 type Priority = (typeof priorityOptions)[number];
+type Status = (typeof statusOptions)[number];
 
 type TimePeriodValues = {
   day?: number;
@@ -43,6 +45,7 @@ type TaskDetails = {
   priority: Priority | null;
   assigneeId?: string;
   statisticsDetails: TaskStatisticsDetails;
+  status: Status;
 };
 
 type Task = TaskCategoryItem & {
@@ -64,6 +67,7 @@ export type {
   TaskPersonDetails,
   Cycle,
   Priority,
+  Status,
   Task,
   TaskDetails,
   ModalType,

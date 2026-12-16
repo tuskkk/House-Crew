@@ -1,6 +1,7 @@
 import { useCallback, useRef } from "react";
 import { useTooltip } from "../../../ui/Tooltip/useTooltip";
 import type { EventTask } from "../../../../types/calendar";
+import { statusLabels } from "../../../../constants/status";
 
 interface EventListeners {
   handleMouseEnter: () => void;
@@ -35,14 +36,25 @@ export const useCalendarTooltip = () => {
       if (!task) return;
       const color = info.event.extendedProps.task?.color as string | undefined;
       if (!color) return;
+
       const handleMouseEnter = () => {
         showTooltip(
           element,
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             <p className="font-semibold">{task.name}</p>
-            <p>Assigned to: {task.details.assigneeId}</p>
-            <p>Priority: {task.details.priority}</p>
-            <p>Due: {task.details.dueDate}</p>
+            <div className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
+              <span className="text-white/80">Assigned to:</span>
+              <span>{task.details.assigneeId || "Unassigned"}</span>
+
+              <span className="text-white/80">Priority:</span>
+              <span className="capitalize">{task.details.priority || "—"}</span>
+
+              <span className="text-white/80">Due:</span>
+              <span>{task.details.dueDate || "No date"}</span>
+
+              <span className="text-white/80">Status:</span>
+              <span>{statusLabels[task.details.status]}</span>
+            </div>
           </div>,
           color,
         );

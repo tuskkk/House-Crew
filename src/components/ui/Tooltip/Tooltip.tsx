@@ -129,7 +129,7 @@ export const Tooltip = ({
       ref={setTooltipElement}
       role="tooltip"
       className={`fixed z-[9999] w-max max-w-[min(20rem,calc(100vw-16px))] rounded-lg border border-transparent px-3 py-2
-      text-sm leading-relaxed shadow-lg pointer-events-none transition-opacity duration-150`}
+      text-sm leading-relaxed shadow-2xl shadow-inner pointer-events-none transition-opacity duration-150`}
       style={{
         top: position?.top ?? 0,
         left: position?.left ?? 0,
