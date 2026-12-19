@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Button from "../../../ui/Button";
 import Input from "../../../ui/Input";
@@ -57,21 +57,20 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<TaskFormInput, unknown, TaskFormData>({
     resolver: zodResolver(taskSchema(categoriesList)),
-    ...(task && {
-      defaultValues: {
-        category: task.category.id,
-        name: task.name,
-        cycleDetails: task.details.cycleDetails ?? "",
-        dueDate: task.details.dueDate ?? "",
-        priority: task.details.priority ?? "low",
-        assigneeId: task.details.assigneeId ?? "",
-        status: task.details.status ?? "pending",
-      },
-    }),
+    defaultValues: {
+      category: task?.category.id ?? categoriesList[0]?.id ?? "",
+      name: task?.name ?? "",
+      cycleDetails: task?.details.cycleDetails ?? "",
+      dueDate: task?.details.dueDate ?? "",
+      priority: task?.details.priority ?? "low",
+      assigneeId: task?.details.assigneeId ?? "",
+      status: task?.details.status ?? "pending",
+    },
   });
 
   return (
@@ -87,24 +86,33 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
       </div>
       <div className="h-21 flex items-center justify-between gap-4">
         <div className="flex-1">
-          <Select
-            label="Category *"
-            options={categorySelectOptions}
-            {...register("category")}
+          <Controller
+            name="category"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Category *"
+                options={categorySelectOptions}
+                {...field}
+                error={errors.category?.message}
+              />
+            )}
           />
-          <p className="h-4 text-xs text-overdue pt-1.5">
-            {errors.category && errors.category.message}
-          </p>
         </div>
         <div className="flex-1">
-          <Select
-            label="Cycle"
-            options={cycleSelectOptions}
-            {...register("cycleDetails")}
+          <Controller
+            name="cycleDetails"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Cycle"
+                options={cycleSelectOptions}
+                {...field}
+                value={field.value ?? ""}
+                error={errors.cycleDetails?.message}
+              />
+            )}
           />
-          <p className="h-4 text-xs text-overdue pt-1.5">
-            {errors.cycleDetails && errors.cycleDetails.message}
-          </p>
         </div>
       </div>
       <div className="h-21 flex items-center justify-between gap-4">
@@ -115,36 +123,49 @@ const TaskForm = ({ categoriesList, task, onSubmit }: TaskFormProps) => {
           </p>
         </div>
         <div className="flex-1">
-          <Select
-            label="Priority"
-            options={prioritySelectOptions}
-            {...register("priority")}
+          <Controller
+            name="priority"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Priority"
+                options={prioritySelectOptions}
+                {...field}
+                value={field.value ?? ""}
+                error={errors.priority?.message}
+              />
+            )}
           />
-          <p className="h-4 text-xs text-overdue pt-1.5">
-            {errors.priority && errors.priority.message}
-          </p>
         </div>
       </div>
       <div className="h-21 flex items-center justify-between gap-4">
         <div className="flex-1">
-          <Select
-            label="Status"
-            options={statusSelectOptions}
-            {...register("status")}
+          <Controller
+            name="status"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Status"
+                options={statusSelectOptions}
+                {...field}
+                error={errors.status?.message}
+              />
+            )}
           />
-          <p className="h-4 text-xs text-overdue pt-1.5">
-            {errors.status && errors.status.message}
-          </p>
         </div>
         <div className="flex-1">
-          <Select
-            label="Assignee"
-            options={usersSelectOptions}
-            {...register("assigneeId")}
+          <Controller
+            name="assigneeId"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Assignee"
+                options={usersSelectOptions}
+                {...field}
+                error={errors.assigneeId?.message}
+              />
+            )}
           />
-          <p className="h-4 text-xs text-overdue pt-1.5">
-            {errors.assigneeId && errors.assigneeId.message}
-          </p>
         </div>
       </div>
       <div className="flex items-start justify-between pt-2">
