@@ -26,7 +26,7 @@ const Accordion = ({
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}
-        className="relative w-full flex items-center justify-between bg-background hover:bg-secondary/30 hover:shadow-lg rounded shadow-md px-5 py-2 cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 md:py-2"
+        className="relative w-full flex items-center justify-between bg-background hover:bg-secondary/30 hover:shadow-lg rounded shadow-md pr-3 pl-6 py-2 cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 md:py-2"
       >
         {labelColor && (
           <span
