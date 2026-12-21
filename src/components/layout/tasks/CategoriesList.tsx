@@ -100,6 +100,7 @@ export default function CategoriesList({
             key={categoryObject.id}
             title={categoryObject.name}
             initiallyOpen={categoryObject.initiallyOpen}
+            labelColor={categoryObject.color}
           >
             {/* Add onClick handler to open task modal */}
             {categoryObject.tasks.map((task: TaskCategoryItem) => (
