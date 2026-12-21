@@ -7,13 +7,16 @@ import type {
 import type { Task } from "../../../types/task";
 import Accordion from "../../ui/Accordion";
 import TaskButton from "./TaskButton";
+import { Pencil } from "lucide-react";
 
 type CategoriesListProps = {
   openEditTaskModal: (taskId: string) => void;
+  openEditCategoryModal: (categoryId: string) => void;
 };
 
 export default function CategoriesList({
   openEditTaskModal,
+  openEditCategoryModal,
 }: CategoriesListProps) {
   const categoriesList = useTasks((state) => state.categoriesList);
   const tasksList = useTasks((state) => state.tasksList);
@@ -101,8 +104,18 @@ export default function CategoriesList({
             title={categoryObject.name}
             initiallyOpen={categoryObject.initiallyOpen}
             labelColor={categoryObject.color}
+            actions={
+              <button
+                type="button"
+                onClick={() => openEditCategoryModal(categoryObject.id)}
+                aria-label={`Edit category ${categoryObject.name}`}
+                title="Edit category"
+                className="flex items-center justify-center p-2 rounded cursor-pointer hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              >
+                <Pencil size={18} color="#1e1e24" />
+              </button>
+            }
           >
-            {/* Add onClick handler to open task modal */}
             {categoryObject.tasks.map((task: TaskCategoryItem) => (
               <TaskButton
                 key={task.id}

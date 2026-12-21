@@ -4,6 +4,7 @@ import Button from "../components/ui/Button";
 import CategoriesList from "../components/layout/tasks/CategoriesList";
 import Modal from "../components/ui/Modal";
 import AddCategoryForm from "../components/layout/tasks/forms/category/AddCategoryForm";
+import EditCategoryForm from "../components/layout/tasks/forms/category/EditCategoryForm";
 import AddTaskForm from "../components/layout/tasks/forms/task/AddTaskForm";
 import EditTaskForm from "../components/layout/tasks/forms/task/EditTaskForm";
 import TasksFilters from "../components/layout/filters/TasksFilters";
@@ -11,6 +12,7 @@ import { useState, useMemo } from "react";
 import { useTasks } from "../store/tasksStore";
 import { Plus } from "lucide-react";
 import type { ModalType, Task } from "../types/task";
+import type { TaskCategoryData } from "../types/category";
 import { fetchTaskDetails } from "../services/taskDetails";
 
 export default function TasksPage() {
@@ -18,9 +20,11 @@ export default function TasksPage() {
 
   const categoriesList = useTasks((state) => state.categoriesList);
   const searchQuery = useTasks((state) => state.searchQuery);
+  const activeCategory = useTasks((state) => state.activeCategory);
   const activeTask = useTasks((state) => state.activeTask);
   const setSearchQuery = useTasks((state) => state.setSearchQuery);
   const setActiveTask = useTasks((state) => state.setActiveTask);
+  const setActiveCategory = useTasks((state) => state.setActiveCategory);
 
   const categories = useMemo(
     () =>
@@ -36,9 +40,19 @@ export default function TasksPage() {
     setActiveTask(fetchTaskDetails(taskId));
     setActiveModal("editTask");
   };
+  const openEditCategoryModal = (categoryId: string) => {
+    setActiveCategory(
+      categoriesList.find((cat) => cat.id === categoryId) || null,
+    );
+    setActiveModal("editCategory");
+  };
   const closeEditTaskModal = () => {
     setActiveModal(null);
     setActiveTask(null);
+  };
+  const closeEditCategoryModal = () => {
+    setActiveModal(null);
+    setActiveCategory(null);
   };
   return (
     <div className="w-full">
@@ -72,11 +86,22 @@ export default function TasksPage() {
         >
           <TasksFilters setActiveModal={setActiveModal} />
         </div>
-        <CategoriesList openEditTaskModal={openEditTaskModal} />
+        <CategoriesList
+          openEditTaskModal={openEditTaskModal}
+          openEditCategoryModal={openEditCategoryModal}
+        />
       </section>
       {activeModal === "addCategory" && (
         <Modal title="Add New Category" onClose={() => setActiveModal(null)}>
           <AddCategoryForm closeForm={() => setActiveModal(null)} />
+        </Modal>
+      )}
+      {activeModal === "editCategory" && (
+        <Modal title="Edit Category" onClose={() => setActiveModal(null)}>
+          <EditCategoryForm
+            closeForm={() => closeEditCategoryModal()}
+            category={activeCategory as TaskCategoryData}
+          />
         </Modal>
       )}
       {activeModal === "addTask" && (

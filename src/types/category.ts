@@ -1,7 +1,11 @@
+import { categoryColors } from "../constants/categoryColors";
+
+export type CategoryColor = (typeof categoryColors)[number];
+
 type Category = {
   id: string;
   name: string;
-  color: string;
+  color: CategoryColor;
 };
 
 type TaskCategoryItem = {
@@ -20,7 +24,7 @@ type TaskCategoryData = {
   id: string;
   name: string;
   initiallyOpen?: boolean;
-  color: string;
+  color: CategoryColor;
   tasks: TaskCategoryItem[] | [];
 };
 

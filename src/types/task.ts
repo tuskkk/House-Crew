@@ -52,7 +52,8 @@ type Task = TaskCategoryItem & {
   details: TaskDetails;
 };
 
-type ModalType = "addCategory" | "addTask" | "editTask" | "deleteTask" | null;
+type ModalType =
+  "addCategory" | "editCategory" | "addTask" | "editTask" | "deleteTask" | null;
 
 type TaskDetailFilterType = "cycleDetails" | "priority" | "assigneeId";
 

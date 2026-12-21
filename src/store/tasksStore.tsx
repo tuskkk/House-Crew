@@ -6,12 +6,15 @@ import { categories, mockTasks } from "../data/mockTasks"; // Mock data for init
 interface TasksState {
   categoriesList: TaskCategoryData[];
   tasksList: Task[];
+  activeCategory: TaskCategoryData | null;
+  setActiveCategory: (category: TaskCategoryData | null) => void;
   activeTask: Task | null;
   /* save for the moment when tasksList or categories will be taken from API: setCategories: (categories: TaskCategoryData[]) => void;*/
   setActiveTask: (task: Task | null) => void;
   addTask: (task: Task) => void;
   updateTask: (task: Task) => void;
   addCategory: (category: TaskCategoryData) => void;
+  updateCategory: (category: TaskCategoryData) => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   categoryFiltersChosen: string[];
@@ -29,6 +32,9 @@ interface TasksState {
 export const useTasks = create<TasksState>((set) => ({
   categoriesList: categories, // Initialize with mock data
   tasksList: mockTasks, // Initialize with mock data
+  activeCategory: null,
+  setActiveCategory: (category: TaskCategoryData | null) =>
+    set({ activeCategory: category }),
   /* save for the moment when tasksList or categories will be taken from API:setCategories: (categories: TaskCategoryData[]) =>
     set({ categoriesList: categories }), */
   activeTask: null,
@@ -70,6 +76,12 @@ export const useTasks = create<TasksState>((set) => ({
   addCategory: (category: TaskCategoryData) =>
     set((state) => ({
       categoriesList: [...state.categoriesList, category],
+    })),
+  updateCategory: (updatedCategory: TaskCategoryData) =>
+    set((state) => ({
+      categoriesList: state.categoriesList.map((category) =>
+        category.id === updatedCategory.id ? updatedCategory : category,
+      ),
     })),
   searchQuery: "",
   setSearchQuery: (query: string) => set({ searchQuery: query }),

@@ -45,19 +45,20 @@ const EditTaskForm = ({
       : (task as Task);
 
   const onSubmit = (data: TaskFormData) => {
+    const selectedCategory = categoriesList.find(
+      (category: Category) => category.id === data.category,
+    );
+
+    if (!selectedCategory) {
+      return;
+    }
     // temporary solution before API is implemented, to update the task in 2 stores: tasksStore and calendarStore
     updateTask({
       ...(task as Task),
       category: {
         id: data.category,
-        name:
-          categoriesList.find(
-            (category: Category) => category.id === data.category,
-          )?.name ?? "",
-        color:
-          categoriesList.find(
-            (category: Category) => category.id === data.category,
-          )?.color ?? "",
+        name: selectedCategory.name,
+        color: selectedCategory.color,
       },
       name: data.name,
       details: {
@@ -71,6 +72,7 @@ const EditTaskForm = ({
         status: data.status,
       },
     });
+
     // temporary solution before API is implemented, to update the task in 2 stores: tasksStore and calendarStore
     if (type === "eventTask") {
       updateEvent({
@@ -83,14 +85,8 @@ const EditTaskForm = ({
             id: editableTask.id,
             category: {
               id: data.category,
-              name:
-                categoriesList.find(
-                  (category: Category) => category.id === data.category,
-                )?.name ?? "",
-              color:
-                categoriesList.find(
-                  (category: Category) => category.id === data.category,
-                )?.color ?? "",
+              name: selectedCategory.name,
+              color: selectedCategory.color,
             },
             name: data.name,
             color: (task as CalendarEvent).extendedProps.task.color,
