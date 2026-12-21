@@ -15,7 +15,7 @@ import { useCalendarTooltip } from "./hooks/useCalendarTooltip.tsx";
 import { useCalendar } from "../../../store/calendarStore.tsx";
 import { useTasks } from "../../../store/tasksStore";
 import Modal from "../../../components/ui/Modal";
-import EditTaskForm from "../tasks/forms/EditTaskForm.tsx";
+import EditTaskForm from "../tasks/forms/task/EditTaskForm.tsx";
 import type { CalendarEvent } from "../../../types/calendar";
 
 const MOBILE_BREAKPOINT = 768;

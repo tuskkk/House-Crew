@@ -1,10 +1,10 @@
 import { z } from "zod";
-import type { Category } from "../../../../types/category";
+import type { Category } from "../../../../../types/category";
 import {
   cycleOptions,
   priorityOptions,
   statusOptions,
-} from "../../../../types/task";
+} from "../../../../../types/task";
 
 export const taskSchema = (categoriesList: Category[]) => {
   const mapCategoryIds = (categoriesList: Category[]) =>

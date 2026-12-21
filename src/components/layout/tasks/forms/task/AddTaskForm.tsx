@@ -1,9 +1,9 @@
 import { useState } from "react";
-import AlertModel from "../../../ui/alerts/AlertModel";
+import AlertModel from "../../../../ui/alerts/AlertModel";
 import TaskForm from "./TaskForm";
-import { useTasks } from "../../../../store/tasksStore";
-import type { Category } from "../../../../types/category";
-import type { TaskSuccessData } from "../../../../types/task";
+import { useTasks } from "../../../../../store/tasksStore";
+import type { Category } from "../../../../../types/category";
+import type { TaskSuccessData } from "../../../../../types/task";
 import type { TaskFormData } from "./taskSchema";
 
 type AddTaskFormProps = {

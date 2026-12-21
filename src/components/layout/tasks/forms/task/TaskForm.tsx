@@ -1,25 +1,25 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Button from "../../../ui/Button";
-import Input from "../../../ui/Input";
-import Select from "../../../ui/Select";
-import type { Category } from "../../../../types/category";
+import Button from "../../../../ui/Button";
+import Input from "../../../../ui/Input";
+import Select from "../../../../ui/Select";
+import type { Category } from "../../../../../types/category";
 import type {
   Task,
   Cycle,
   Priority,
   Status,
   TaskPersonDetails,
-} from "../../../../types/task";
+} from "../../../../../types/task";
 import type { TaskFormData, TaskFormInput } from "./taskSchema";
 import { taskSchema } from "./taskSchema";
 import {
   cycleOptions,
   priorityOptions,
   statusOptions,
-} from "../../../../types/task";
-import { mockUsers } from "../../../../data/mockUsers";
-import { statusLabels } from "../../../../constants/status";
+} from "../../../../../types/task";
+import { mockUsers } from "../../../../../data/mockUsers";
+import { statusLabels } from "../../../../../constants/status";
 
 type TaskFormProps = {
   categoriesList: Category[];

@@ -2,15 +2,15 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import Button from "../../../ui/Button";
-import Input from "../../../ui/Input";
-import AlertModel from "../../../ui/alerts/AlertModel";
-import Select from "../../../ui/Select";
-import { useTasks } from "../../../../store/tasksStore";
-import type { CategorySuccessData } from "../../../../types/category";
-import type { TaskCategoryData } from "../../../../types/category";
-import { categoryColors } from "../../../../constants/categoryColors";
-import { categories } from "../../../../data/mockTasks";
+import Button from "../../../../ui/Button";
+import Input from "../../../../ui/Input";
+import AlertModel from "../../../../ui/alerts/AlertModel";
+import Select from "../../../../ui/Select";
+import { useTasks } from "../../../../../store/tasksStore";
+import type { CategorySuccessData } from "../../../../../types/category";
+import type { TaskCategoryData } from "../../../../../types/category";
+import { categoryColors } from "../../../../../constants/categoryColors";
+import { categories } from "../../../../../data/mockTasks";
 
 type AddCategoryFormProps = {
   closeForm: () => void;

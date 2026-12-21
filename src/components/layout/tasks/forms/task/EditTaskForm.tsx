@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect } from "react";
-import AlertModel from "../../../ui/alerts/AlertModel";
+import AlertModel from "../../../../ui/alerts/AlertModel";
 import TaskForm from "./TaskForm";
-import { useTasks } from "../../../../store/tasksStore";
-import { useCalendar } from "../../../../store/calendarStore";
-import type { Category } from "../../../../types/category";
-import type { Task, TaskSuccessData } from "../../../../types/task";
+import { useTasks } from "../../../../../store/tasksStore";
+import { useCalendar } from "../../../../../store/calendarStore";
+import type { Category } from "../../../../../types/category";
+import type { Task, TaskSuccessData } from "../../../../../types/task";
 import type { TaskFormData } from "./taskSchema";
-import type { CalendarEvent } from "../../../../types/calendar";
+import type { CalendarEvent } from "../../../../../types/calendar";
 
 type EditTaskFormProps = {
   closeForm: () => void;
