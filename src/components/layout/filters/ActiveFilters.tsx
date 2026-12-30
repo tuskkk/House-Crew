@@ -1,121 +1,35 @@
-import { useTasks } from "../../../store/tasksStore";
 import FilterBadge from "./FilterBadge";
-import type { Cycle, Priority } from "../../../types/task";
-import type { ReactNode } from "react";
-
-type FilterOption<T extends string = string> = {
-  id: T;
-  name: string;
-};
+import type { ActiveFilterGroup } from "../../../types/filters";
 
 interface ActiveFiltersProps {
-  categoriesOptions: FilterOption[];
-  cycleOptions: FilterOption<Cycle>[];
-  priorityOptions: FilterOption<Priority>[];
-  assigneeOptions: FilterOption[];
+  filters: ActiveFilterGroup[];
 }
 
-export default function ActiveFilters({
-  categoriesOptions,
-  cycleOptions,
-  priorityOptions,
-  assigneeOptions,
-}: ActiveFiltersProps) {
-  const categoryFiltersChosen = useTasks(
-    (state) => state.categoryFiltersChosen,
+export default function ActiveFilters({ filters }: ActiveFiltersProps) {
+  const hasActiveFilters = filters.some(
+    (filter) => filter.selectedOptions.length > 0,
   );
-  const setCategoryFilters = useTasks((state) => state.setCategoryFilters);
-  const cycleFiltersChosen = useTasks((state) => state.cycleFiltersChosen);
-  const setCycleFilters = useTasks((state) => state.setCycleFilters);
-  const priorityFiltersChosen = useTasks(
-    (state) => state.priorityFiltersChosen,
-  );
-  const setPriorityFilters = useTasks((state) => state.setPriorityFilters);
-  const assigneeFiltersChosen = useTasks(
-    (state) => state.assigneeFiltersChosen,
-  );
-  const setAssigneeFilters = useTasks((state) => state.setAssigneeFilters);
-  const dateFiltersChosen = useTasks((state) => state.dateFiltersChosen);
-  const setDateFilters = useTasks((state) => state.setDateFilters);
 
-  const handleRenderFilterBadges = <T extends string>(
-    label: string,
-    options: FilterOption<T>[],
-    filtersArray: T[],
-    filterSetter: (filters: T[]) => void,
-  ): ReactNode => {
-    if (filtersArray.length === 0) {
-      return null;
-    }
-    return filtersArray.map((filter) => {
-      const option = options.find((option) => option.id === filter);
-      return (
-        <FilterBadge
-          key={filter}
-          filterName={option?.name ?? filter}
-          label={label}
-          onClick={() => filterSetter(filtersArray.filter((f) => f !== filter))}
-        />
-      );
-    });
-  };
-
-  const hasActiveFilters =
-    categoryFiltersChosen.length > 0 ||
-    cycleFiltersChosen.length > 0 ||
-    priorityFiltersChosen.length > 0 ||
-    assigneeFiltersChosen.length > 0 ||
-    dateFiltersChosen.from ||
-    dateFiltersChosen.to;
+  if (!hasActiveFilters) {
+    return null;
+  }
 
   return (
-    <>
-      {hasActiveFilters && (
-        <div className="flex items-start justify-start flex-1 gap-4 flex-wrap">
-          {handleRenderFilterBadges(
-            "Category",
-            categoriesOptions,
-            categoryFiltersChosen,
-            setCategoryFilters,
-          )}
-          {handleRenderFilterBadges(
-            "Cycle",
-            cycleOptions,
-            cycleFiltersChosen,
-            setCycleFilters,
-          )}
-          {handleRenderFilterBadges(
-            "Priority",
-            priorityOptions,
-            priorityFiltersChosen,
-            setPriorityFilters,
-          )}
-          {handleRenderFilterBadges(
-            "Assignee",
-            assigneeOptions,
-            assigneeFiltersChosen,
-            setAssigneeFilters,
-          )}
-          {dateFiltersChosen.from && (
+    <div className="flex flex-1 flex-wrap items-start justify-start gap-4">
+      {filters.map(({ label, options, selectedOptions, onRemove }) =>
+        selectedOptions.map((filter) => {
+          const option = options.find((option) => option.id === filter);
+
+          return (
             <FilterBadge
-              filterName={dateFiltersChosen.from}
-              label="Due date from"
-              onClick={() =>
-                setDateFilters({ from: null, to: dateFiltersChosen.to })
-              }
+              key={`${label}-${filter}`}
+              filterName={option?.name ?? filter}
+              label={label}
+              onClick={() => onRemove(filter)}
             />
-          )}
-          {dateFiltersChosen.to && (
-            <FilterBadge
-              filterName={dateFiltersChosen.to}
-              label="Due date until"
-              onClick={() =>
-                setDateFilters({ from: dateFiltersChosen.from, to: null })
-              }
-            />
-          )}
-        </div>
+          );
+        }),
       )}
-    </>
+    </div>
   );
 }
