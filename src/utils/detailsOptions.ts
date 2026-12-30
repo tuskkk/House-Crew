@@ -1,19 +1,42 @@
 import type { Task, TaskDetailFilterType } from "../types/task";
+import type {
+  CalendarEvent,
+  CalendarEventDetailFilterType,
+} from "../types/calendar";
 
-export const detailsOptions = <T extends string>(
-  tasksList: Task[],
-  propertyName: TaskDetailFilterType,
+const createUniqueOptions = <TItem, TValue extends string>(
+  items: TItem[],
+  getValue: (item: TItem) => TValue | null | undefined,
 ) => {
-  return tasksList.reduce<{ id: T; name: string }[]>((acc, task: Task) => {
-    const detail = task.details[propertyName] as T | null | undefined;
+  return items.reduce<{ id: TValue; name: string }[]>((acc, item) => {
+    const value = getValue(item);
 
-    if (detail && !acc.some((option) => option.id === detail)) {
+    if (value && !acc.some((option) => option.id === value)) {
       acc.push({
-        name: detail,
-        id: detail,
+        id: value,
+        name: value,
       });
     }
 
     return acc;
   }, []);
+};
+
+export const taskDetailsOptions = <T extends string>(
+  tasksList: Task[],
+  propertyName: TaskDetailFilterType,
+) => {
+  return createUniqueOptions(tasksList, (task) => {
+    return task.details[propertyName] as T | null | undefined;
+  });
+};
+
+export const calendarEventDetailsOptions = <T extends string>(
+  eventsList: CalendarEvent[],
+  propertyName: CalendarEventDetailFilterType,
+) => {
+  return createUniqueOptions(eventsList, (event) => {
+    return event.extendedProps.task.details[propertyName] as
+      T | null | undefined;
+  });
 };

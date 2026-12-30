@@ -1,10 +1,10 @@
-import Button from "../../../components/ui/Button";
+import FiltersLayout from "./FiltersLayout";
+import AddCategoryButton from "./AddCategoryButton";
 import { Filter } from "./Filter";
-import ActiveFilters from "./ActiveFilters";
+import TasksActiveFilters from "./TasksActiveFilters";
 import { useMemo } from "react";
 import { useTasks } from "../../../store/tasksStore";
-import { Plus } from "lucide-react";
-import { detailsOptions } from "../../../utils/detailsOptions";
+import { taskDetailsOptions as detailsOptions } from "../../../utils/detailsOptions";
 import type {
   ModalType,
   TaskPersonDetails,
@@ -66,65 +66,52 @@ export default function TasksFilters({ setActiveModal }: TasksFiltersProps) {
     [tasksList],
   );
   return (
-    <section className="flex flex-col items-start gap-6">
-      <div className="flex items-center justify-start flex-1 gap-2 md:gap-6">
-        <Filter
-          filterName="Category"
-          options={categoriesOptions}
-          selectedOptions={categoryFiltersChosen}
-          submitOptions={setCategoryFilters}
-          dropdownChildren={
-            <Button
-              className="whitespace-nowrap"
-              onClick={() => setActiveModal("addCategory")}
-              children={
-                <div className="flex items-center justify-center gap-1">
-                  <Plus
-                    size={20}
-                    color="white"
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm tracking-wide">Add Category</span>
-                </div>
-              }
-            />
-          }
+    <FiltersLayout
+      activeFilters={
+        <TasksActiveFilters
+          categoriesOptions={categoriesOptions}
+          cycleOptions={cycleOptions}
+          priorityOptions={priorityOptions}
+          assigneeOptions={assigneeOptions}
         />
-        <Filter
-          filterName="Cycle"
-          options={cycleOptions}
-          selectedOptions={cycleFiltersChosen}
-          submitOptions={setCycleFilters}
-        />
-        <Filter
-          filterName="Priority"
-          options={priorityOptions}
-          selectedOptions={priorityFiltersChosen}
-          submitOptions={setPriorityFilters}
-        />
-        {assigneeOptions.length ? (
-          <Filter
-            filterName="Assignee"
-            options={assigneeOptions}
-            selectedOptions={assigneeFiltersChosen}
-            submitOptions={setAssigneeFilters}
-          />
-        ) : null}
-        <Filter
-          className="min-w-28"
-          filterName="Due date"
-          options={[]}
-          selectedOptions={dueDateFiltersChosen}
-          submitOptions={() => {}}
-        />
-      </div>
-      <ActiveFilters
-        categoriesOptions={categoriesOptions}
-        cycleOptions={cycleOptions}
-        priorityOptions={priorityOptions}
-        assigneeOptions={assigneeOptions}
+      }
+    >
+      <Filter
+        filterName="Category"
+        options={categoriesOptions}
+        selectedOptions={categoryFiltersChosen}
+        submitOptions={setCategoryFilters}
+        dropdownChildren={
+          <AddCategoryButton openModal={() => setActiveModal("addCategory")} />
+        }
       />
-    </section>
+      <Filter
+        filterName="Cycle"
+        options={cycleOptions}
+        selectedOptions={cycleFiltersChosen}
+        submitOptions={setCycleFilters}
+      />
+      <Filter
+        filterName="Priority"
+        options={priorityOptions}
+        selectedOptions={priorityFiltersChosen}
+        submitOptions={setPriorityFilters}
+      />
+      {assigneeOptions.length > 0 && (
+        <Filter
+          filterName="Assignee"
+          options={assigneeOptions}
+          selectedOptions={assigneeFiltersChosen}
+          submitOptions={setAssigneeFilters}
+        />
+      )}
+      <Filter
+        className="min-w-28"
+        filterName="Due date"
+        options={[]}
+        selectedOptions={dueDateFiltersChosen}
+        submitOptions={() => {}}
+      />
+    </FiltersLayout>
   );
 }
