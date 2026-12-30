@@ -13,22 +13,6 @@
   --fc-classic-button-strong-border: #ffcf99;
 }
 
-.activeButton {
-  background-color: #ffcf99 !important;
-  border-color: #ffcf99 !important;
-  color: #92140c !important;
-}
-
-.viewButtonGroup {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.viewButtonGroup button {
-  border: 1px solid #ffcf99 !important;
-  border-radius: 5px !important;
-}
-
 .clickableDay {
   cursor: pointer !important;
 }
