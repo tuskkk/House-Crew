@@ -13,4 +13,7 @@ type CalendarEvent = {
   extendedProps: { task: EventTask };
 };
 
-export type { EventTask, CalendarEvent };
+type CalendarEventDetailFilterType =
+  "cycleDetails" | "priority" | "assigneeId" | "status";
+
+export type { EventTask, CalendarEvent, CalendarEventDetailFilterType };
