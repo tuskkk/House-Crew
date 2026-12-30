@@ -9,7 +9,6 @@ import type {
   CategoryColor,
   CategorySuccessData,
 } from "../../../../../types/category";
-
 import { categoryColors } from "../../../../../constants/categoryColors";
 import { categories } from "../../../../../data/mockTasks";
 

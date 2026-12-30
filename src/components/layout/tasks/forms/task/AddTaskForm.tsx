@@ -5,6 +5,7 @@ import { useTasks } from "../../../../../store/tasksStore";
 import type { Category } from "../../../../../types/category";
 import type { TaskSuccessData } from "../../../../../types/task";
 import type { TaskFormData } from "./taskSchema";
+import { categoryColors } from "../../../../../constants/categoryColors";
 
 type AddTaskFormProps = {
   closeForm: () => void;
@@ -18,6 +19,12 @@ const AddTaskForm = ({ closeForm, categoriesList }: AddTaskFormProps) => {
   });
   const addTask = useTasks((state) => state.addTask);
 
+  const usedColors = categoriesList.map((category) => category.color);
+
+  const freeColors = categoryColors.filter(
+    (color) => !usedColors.includes(color),
+  );
+
   const onSubmit = (data: TaskFormData) => {
     const currentCategory = categoriesList.find(
       (category: Category) => category.id === data.category,
@@ -27,7 +34,7 @@ const AddTaskForm = ({ closeForm, categoriesList }: AddTaskFormProps) => {
       category: {
         id: data.category,
         name: currentCategory?.name || "",
-        color: currentCategory?.color || "",
+        color: currentCategory?.color || freeColors[0],
       },
       name: data.name,
       details: {
